@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
+/* Colorimetría oficial basada en el logo de D'Tours Hoteles & Turismo:
+   - Azul Real Cobalto (#0047CC / #0066FF)
+   - Azul Marino Profundo (#041330 / #082052)
+   - Azul Cielo Luminoso (#0088EE / #38BDF8)
+   - Oro Metálico de Lujo (#F4B829 / #FFD86B)
+   - Blanco Perla Hielo (#F3F7FE / #E6EEFC)
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f3f7fe;
+  --canvas-soft: #e6eefc;
+  --ink: #051433;
+  --ink-muted: #3e557a;
+  --obsidian: #041330;
+  --obsidian-elevated: #082052;
+  --emerald: #0047cc;
+  --emerald-light: #0066ff;
+  --terracotta: #0088ee;
+  --gold: #f4b829;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-canvas-soft: var(--canvas-soft);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-elevated: var(--obsidian-elevated);
+  --color-emerald-deep: var(--emerald);
+  --color-emerald-soft: var(--emerald-light);
+  --color-terracotta: var(--terracotta);
+  --color-gold: var(--gold);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--obsidian);
+  color: var(--ink);
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Degradado metálico dorado oficial del logo D'Tours */
+.text-gold-metallic {
+  background: linear-gradient(180deg, #ffe58f 0%, #f4b829 52%, #c9860c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Degradado azul cobalto brillante inspirado en la cinta del logo */
+.bg-dtours-ribbon {
+  background: linear-gradient(135deg, #0038a8 0%, #0055e5 50%, #0088ee 100%);
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #041330;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0047cc;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f4b829;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #booking-voucher-printable,
+  #booking-voucher-printable * {
+    visibility: visible;
+  }
+
+  #booking-voucher-printable {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #051433 !important;
+    padding: 32px !important;
+    box-shadow: none !important;
+  }
 }
