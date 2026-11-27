@@ -22,6 +22,7 @@ import {
 } from "@/components/PaymentGatewayModal";
 import { BookingsDrawer } from "@/components/BookingsDrawer";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 
 const STORAGE_KEY = "dtours_hoteles_demo_bookings_v1";
 const EMPTY_BOOKINGS: CompletedBooking[] = [];
@@ -218,6 +219,13 @@ export function TravesiaApp() {
         currency={currency}
         onClose={() => setBookingsOpen(false)}
         onClearAll={handleClearBookings}
+      />
+
+      <WhatsAppFloatingButton
+        checkIn={checkIn}
+        checkOut={checkOut}
+        guests={guests}
+        planMode={planMode}
       />
     </div>
   );
